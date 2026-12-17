@@ -4,49 +4,202 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Portfolio</title>
-
+   <title>DottySpice — Portfolio</title>
+   <meta name="description" content="Personal portfolio of DottySpice — Full-stack web development, database management, mobile development, and scalable solutions.">
    <link rel="stylesheet" href="output.css">
 </head>
 
 <body class="page-wrapper">
-   
+
+   <!-- NAVBAR -->
    <header class="navbar">
       <div class="container navbar-inner">
-         <a href="#" class="navbar-brand">dev<span class="text-accent-alt">.</span></a>
-         <div class="flex items-center gap-6">
-            <nav class="navbar-nav">
-               <a href="#projects" class="nav-item">Projects</a>
-               <a href="#skills" class="nav-item">Stack</a>
+         <a href="#" class="navbar-brand">DottySpice<span class="text-accent-alt">.</span></a>
+
+         <div class="flex items-center gap-3 sm:gap-6">
+            <nav class="navbar-nav" aria-label="Primary navigation">
+               <a href="#ecosystem" class="nav-item" data-i18n="nav.ecosystem">Ecosystem</a>
+               <a href="#projects" class="nav-item" data-i18n="nav.projects">Projects</a>
+               <a href="#skills" class="nav-item" data-i18n="nav.stack">Stack</a>
+               <a href="#contact" class="nav-item" data-i18n="nav.contact">Contact</a>
             </nav>
-            <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
-               <span id="theme-icon">🌙</span>
-            </button>
+
+            <div class="flex items-center gap-2">
+               <button id="lang-toggle" class="btn-lang" aria-label="Switch language" title="Switch language">
+                  EN
+               </button>
+               <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" title="Toggle theme">
+                  <!-- Sun Icon (shown in dark mode) -->
+                  <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <circle cx="12" cy="12" r="4"></circle>
+                     <path d="M12 2v2"></path>
+                     <path d="M12 20v2"></path>
+                     <path d="m4.93 4.93 1.41 1.41"></path>
+                     <path d="m17.66 17.66 1.41 1.41"></path>
+                     <path d="M2 12h2"></path>
+                     <path d="M20 12h2"></path>
+                     <path d="m6.34 17.66-1.41 1.41"></path>
+                     <path d="m19.07 4.93-1.41 1.41"></path>
+                  </svg>
+                  <!-- Moon Icon (shown in light mode) -->
+                  <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                  </svg>
+               </button>
+            </div>
          </div>
       </div>
    </header>
 
    <!-- MAIN CONTENT -->
-   <main class="container py-12 space-y-24">
+   <main class="container py-14 sm:py-20 space-y-24">
 
       <!-- HERO SECTION -->
-      <section class="section pt-8">
-         <h1 class="heading-xl">
+      <section class="section pt-4 sm:pt-8">
+         <div>
+            <span class="badge-status-pill">
+               <span class="indicator-pulse"></span>
+               <span data-i18n="hero.badge">Software Developer</span>
+            </span>
+         </div>
+
+         <h1 class="heading-xl" data-i18n-html="hero.title">
             Programmer focused on learning and <span class="text-accent">developing applications</span>, as well as <span class="text-accent">functional</span> and scalable solutions.
          </h1>
-         <p class="text-lead">
+
+         <p class="text-lead" data-i18n="hero.subtitle">
             Specializing in full-stack web development, database management, mobile development, and more...
          </p>
+
          <div class="row-start pt-2">
-            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#ecosystem" class="btn-primary">
+               <span data-i18n="hero.ctaPrimary">View Projects</span>
+               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+               </svg>
+            </a>
+            <a href="https://github.com/DottySpice" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+               </svg>
+               <span>GitHub</span>
+            </a>
          </div>
       </section>
 
-      <!-- PROJECTS SECTION -->
+      <!-- CLARITY ECOSYSTEM SECTION -->
+      <section id="ecosystem" class="section">
+         <div class="section-header">
+            <div>
+               <h2 class="heading-lg" data-i18n="ecosystem.title">The Clarity Ecosystem</h2>
+               <p class="text-muted text-xs sm:text-sm mt-1" data-i18n="ecosystem.subtitle">
+                  Local-first Android applications built with Flutter and SQLite.
+               </p>
+            </div>
+            <span class="badge-primary">Flutter · SQLite · Android</span>
+         </div>
+
+         <div class="col-2">
+
+            <!-- Clarity Wallet -->
+            <article class="card-featured">
+               <div class="card-body">
+                  <div class="row-between">
+                     <div class="icon-box-emerald">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                           <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                           <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                        </svg>
+                     </div>
+                     <span class="badge-success" data-i18n="badge.v1">v1.0 · Released</span>
+                  </div>
+
+                  <div>
+                     <h3 class="heading-md">Clarity Wallet</h3>
+                     <p class="text-muted mt-2" data-i18n="ecosystem.wallet.desc">
+                        Local-first personal finance app with accounts, investments, debts, budgets, savings goals, and custom interactive charts.
+                     </p>
+                  </div>
+
+                  <div class="row-tags">
+                     <span class="badge-tag-indigo">Flutter</span>
+                     <span class="badge-tag">SQLite</span>
+                     <span class="badge-tag">Android APK</span>
+                  </div>
+               </div>
+
+               <div class="card-footer">
+                  <a href="https://github.com/DottySpice/Clarity-Wallet/releases/" target="_blank" rel="noopener noreferrer" class="btn-link">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" x2="12" y1="15" y2="3"></line>
+                     </svg>
+                     <span data-i18n="projects.downloadApk">Download APK</span>
+                  </a>
+                  <a href="https://github.com/DottySpice/Clarity-Wallet" target="_blank" rel="noopener noreferrer" class="btn-link-muted">
+                     <span data-i18n="projects.repository">Repository</span>
+                     <span aria-hidden="true">&rarr;</span>
+                  </a>
+               </div>
+            </article>
+
+            <!-- Clarity Habits -->
+            <article class="card-featured">
+               <div class="card-body">
+                  <div class="row-between">
+                     <div class="icon-box-amber">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                           <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                        </svg>
+                     </div>
+                     <span class="badge-success" data-i18n="badge.v1">v1.0 · Released</span>
+                  </div>
+
+                  <div>
+                     <h3 class="heading-md">Clarity Habits</h3>
+                     <p class="text-muted mt-2" data-i18n="ecosystem.habits.desc">
+                        Minimalist habit tracker featuring streaks, GitHub-style heatmaps, period analytics, rest days, and local reminders.
+                     </p>
+                  </div>
+
+                  <div class="row-tags">
+                     <span class="badge-tag-indigo">Flutter</span>
+                     <span class="badge-tag">SQLite</span>
+                     <span class="badge-tag">Android APK</span>
+                  </div>
+               </div>
+
+               <div class="card-footer">
+                  <a href="https://github.com/DottySpice/Clarity-Habits/releases/" target="_blank" rel="noopener noreferrer" class="btn-link">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" x2="12" y1="15" y2="3"></line>
+                     </svg>
+                     <span data-i18n="projects.downloadApk">Download APK</span>
+                  </a>
+                  <a href="https://github.com/DottySpice/Clarity-Habits" target="_blank" rel="noopener noreferrer" class="btn-link-muted">
+                     <span data-i18n="projects.repository">Repository</span>
+                     <span aria-hidden="true">&rarr;</span>
+                  </a>
+               </div>
+            </article>
+
+         </div>
+      </section>
+
+      <!-- PUBLIC & OTHER PROJECTS SECTION -->
       <section id="projects" class="section">
          <div class="section-header">
-            <h2 class="heading-lg">Featured Projects</h2>
-            <p class="text-muted text-xs sm:text-sm mt-1">Recent work and applications in progress.</p>
+            <div>
+               <h2 class="heading-lg" data-i18n="projects.title">Public Releases</h2>
+               <p class="text-muted text-xs sm:text-sm mt-1" data-i18n="projects.subtitle">
+                  Open repositories and downloadable Android builds.
+               </p>
+            </div>
          </div>
 
          <div class="col-2">
@@ -55,43 +208,79 @@
             <article class="card-interactive">
                <div class="card-body">
                   <div class="row-between">
-                     <h3 class="heading-md">Chronicle - Tracking Time App</h3>
-                     <span class="badge-success">Released</span>
+                     <div class="flex items-center gap-3">
+                        <div class="icon-box-slate">
+                           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <circle cx="12" cy="12" r="10"></circle>
+                              <polyline points="12 6 12 12 16 14"></polyline>
+                           </svg>
+                        </div>
+                        <h3 class="heading-md">Chronicle — Time Tracker</h3>
+                     </div>
+                     <span class="badge-success" data-i18n="badge.released">Released</span>
                   </div>
-                  <p class="text-muted">
-                     A minimalist, local-first time tracker for Android, it helps you monitor your daily habits and tasks with persistent background timers.
+
+                  <p class="text-muted" data-i18n="projects.chronicle.desc">
+                     A minimalist, local-first time tracker for Android that helps you monitor daily tasks and sessions with persistent background timers.
                   </p>
+
                   <div class="row-tags">
-                     <span class="badge-tag">Flutter</span>
-                     <span class="badge-tag">Android </span>
+                     <span class="badge-tag-indigo">Flutter</span>
+                     <span class="badge-tag">Android APK</span>
+                     <span class="badge-tag">Local-first</span>
                   </div>
                </div>
+
                <div class="card-footer">
-                  <a href="https://github.com/DottySpice/ChronicleApp" target="_blank" class="btn-link">Repository &rarr;</a>
-                  <a href="https://github.com/DottySpice/ChronicleApp/releases/" target="_blank" class="btn-link-muted">Releases</a>
+                  <a href="https://github.com/DottySpice/ChronicleApp/releases/" target="_blank" rel="noopener noreferrer" class="btn-link">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" x2="12" y1="15" y2="3"></line>
+                     </svg>
+                     <span data-i18n="projects.downloadApk">Download APK</span>
+                  </a>
+                  <a href="https://github.com/DottySpice/ChronicleApp" target="_blank" rel="noopener noreferrer" class="btn-link-muted">
+                     <span data-i18n="projects.repository">Repository</span>
+                     <span aria-hidden="true">&rarr;</span>
+                  </a>
                </div>
             </article>
 
-            <!-- UI COMPONENTS -->
+            <!-- Portfolio Engine -->
             <article class="card-interactive">
                <div class="card-body">
                   <div class="row-between">
-                     <h3 class="heading-md">UI Component Engine</h3>
-                     <span class="badge-primary">In progress</span>
+                     <div class="flex items-center gap-3">
+                        <div class="icon-box-slate">
+                           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <polyline points="16 18 22 12 16 6"></polyline>
+                              <polyline points="8 6 2 12 8 18"></polyline>
+                           </svg>
+                        </div>
+                        <h3 class="heading-md">Web Portfolio & UI Engine</h3>
+                     </div>
+                     <span class="badge-primary" data-i18n="badge.live">Live</span>
                   </div>
-                  <p class="text-muted">
-                     A collection of clean, modular components based on Tailwind CSS, ready for production use.
+
+                  <p class="text-muted" data-i18n="projects.portfolio.desc">
+                     Zero-Node static portfolio built with semantic HTML5, modular Tailwind CSS v4 standalone, and bilingual EN/ES support.
                   </p>
+
                   <div class="row-tags">
-                     <span class="badge-tag">Tailwind CSS</span>
-                     <span class="badge-tag">CSS</span>
+                     <span class="badge-tag-indigo">Tailwind CSS v4</span>
                      <span class="badge-tag">HTML5</span>
+                     <span class="badge-tag">Vanilla JS</span>
                   </div>
                </div>
-               <!-- <div class="card-footer">
-                  <a href="#" class="btn-link">Documentation &rarr;</a>
-                  <a href="#" class="btn-link-muted">Source Code</a>
-               </div> -->
+
+               <div class="card-footer">
+                  <a href="https://github.com/DottySpice/web-portfolio" target="_blank" rel="noopener noreferrer" class="btn-link-muted">
+                     <span data-i18n="projects.repository">Repository</span>
+                     <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <span class="text-caption">GitHub Pages</span>
+               </div>
             </article>
 
          </div>
@@ -100,29 +289,143 @@
       <!-- SKILLS SECTION -->
       <section id="skills" class="section">
          <div class="section-header">
-            <h2 class="heading-lg">Technical Stack</h2>
+            <div>
+               <h2 class="heading-lg" data-i18n="skills.title">Technical Stack</h2>
+               <p class="text-muted text-xs sm:text-sm mt-1" data-i18n="skills.subtitle">
+                  Technologies and tools I use to design, build, and ship software.
+               </p>
+            </div>
          </div>
 
-         <div class="col-4">
+         <div class="col-stack">
+
             <div class="card-compact">
-               <p class="heading-sm">Frontend</p>
-               <p class="text-caption">HTML, CSS, JS, Tailwind, Bootstrap, Flutter, jQuery, JavaScript</p>
+               <div class="flex items-center gap-3">
+                  <div class="icon-box-slate">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                        <path d="M12 18h.01"></path>
+                     </svg>
+                  </div>
+                  <h3 class="heading-sm" data-i18n="skills.mobile">Mobile</h3>
+               </div>
+               <div class="row-tags pt-0">
+                  <span class="badge-tag">Flutter</span>
+                  <span class="badge-tag">Dart</span>
+                  <span class="badge-tag">Android</span>
+                  <span class="badge-tag">Provider</span>
+                  <span class="badge-tag">SQLite</span>
+               </div>
             </div>
+
             <div class="card-compact">
-               <p class="heading-sm">Backend</p>
-               <p class="text-caption">PHP, Python, Java, NodeJs, Dart, REST APIs</p>
+               <div class="flex items-center gap-3">
+                  <div class="icon-box-slate">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                        <line x1="8" x2="16" y1="21" y2="21"></line>
+                        <line x1="12" x2="12" y1="17" y2="21"></line>
+                     </svg>
+                  </div>
+                  <h3 class="heading-sm">Frontend</h3>
+               </div>
+               <div class="row-tags pt-0">
+                  <span class="badge-tag">HTML5</span>
+                  <span class="badge-tag">CSS3</span>
+                  <span class="badge-tag">JavaScript</span>
+                  <span class="badge-tag">Tailwind CSS</span>
+                  <span class="badge-tag">Bootstrap</span>
+               </div>
             </div>
+
             <div class="card-compact">
-               <p class="heading-sm">Frameworks</p>
-               <p class="text-caption">Laravel</p>
+               <div class="flex items-center gap-3">
+                  <div class="icon-box-slate">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                        <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                        <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                     </svg>
+                  </div>
+                  <h3 class="heading-sm">Backend</h3>
+               </div>
+               <div class="row-tags pt-0">
+                  <span class="badge-tag">PHP</span>
+                  <span class="badge-tag">Laravel</span>
+                  <span class="badge-tag">Node.js</span>
+                  <span class="badge-tag">Python</span>
+                  <span class="badge-tag">Java</span>
+                  <span class="badge-tag">REST APIs</span>
+               </div>
             </div>
+
             <div class="card-compact">
-               <p class="heading-sm">Databases</p>
-               <p class="text-caption">Oracle SQL, MySQL, mongoDB, Supabase</p>
+               <div class="flex items-center gap-3">
+                  <div class="icon-box-slate">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                        <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+                        <path d="M3 12A9 3 0 0 0 21 12"></path>
+                     </svg>
+                  </div>
+                  <h3 class="heading-sm" data-i18n="skills.databases">Databases</h3>
+               </div>
+               <div class="row-tags pt-0">
+                  <span class="badge-tag">SQLite</span>
+                  <span class="badge-tag">MySQL</span>
+                  <span class="badge-tag">Oracle SQL</span>
+                  <span class="badge-tag">MongoDB</span>
+                  <span class="badge-tag">Supabase</span>
+               </div>
             </div>
-            <div class="card-compact">
-               <p class="heading-sm">Dev Tools</p>
-               <p class="text-caption">Git, GitHub, VS Code, Android Studio, Postman </p>
+
+            <div class="card-compact sm:col-span-2 lg:col-span-2">
+               <div class="flex items-center gap-3">
+                  <div class="icon-box-slate">
+                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                     </svg>
+                  </div>
+                  <h3 class="heading-sm" data-i18n="skills.tools">Dev Tools & Workflow</h3>
+               </div>
+               <div class="row-tags pt-0">
+                  <span class="badge-tag">Git</span>
+                  <span class="badge-tag">GitHub</span>
+                  <span class="badge-tag">VS Code</span>
+                  <span class="badge-tag">Android Studio</span>
+                  <span class="badge-tag">Postman</span>
+                  <span class="badge-tag">GitHub Pages</span>
+               </div>
+            </div>
+
+         </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section">
+         <div class="card-banner">
+            <h2 class="heading-lg" data-i18n="contact.title">Let's Connect</h2>
+            <p class="text-muted max-w-lg mx-auto" data-i18n="contact.subtitle">
+               Interested in collaborating or learning more about my work? Reach out on LinkedIn or check my GitHub.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+               <!-- TODO: Replace with your exact LinkedIn profile URL -->
+               <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                     <rect width="4" height="12" x="2" y="9"></rect>
+                     <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span>LinkedIn</span>
+               </a>
+               <a href="https://github.com/DottySpice" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                     <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>GitHub</span>
+               </a>
             </div>
          </div>
       </section>
@@ -132,27 +435,126 @@
    <!-- FOOTER -->
    <footer class="footer">
       <div class="container">
-         <p>© 2026 Crafted with custom CSS & Tailwind engine.</p>
+         <p data-i18n="footer.copy">© 2026 DottySpice · Built with HTML5 & Tailwind CSS v4.</p>
       </div>
    </footer>
 
-   <!-- SCRIPT THEME TOGGLE -->
+   <!-- THEME & BILINGUAL (EN/ES) SCRIPT -->
    <script>
+      const htmlEl = document.documentElement;
       const themeToggleBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const htmlElement = document.documentElement;
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const langToggleBtn = document.getElementById('lang-toggle');
 
-
-      function updateIcon() {
-         themeIcon.textContent = htmlElement.classList.contains('dark') ? '☀️' : '🌙';
+      // --- THEME PERSISTENCE ---
+      function applyTheme(isDark) {
+         htmlEl.classList.toggle('dark', isDark);
+         iconSun.classList.toggle('hidden', !isDark);
+         iconMoon.classList.toggle('hidden', isDark);
+         localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
       }
 
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
       themeToggleBtn.addEventListener('click', () => {
-         htmlElement.classList.toggle('dark');
-         updateIcon();
+         applyTheme(!htmlEl.classList.contains('dark'));
       });
 
-      updateIcon();
+      // --- BILINGUAL I18N (EN / ES) ---
+      const translations = {
+         en: {
+            'nav.ecosystem': 'Ecosystem',
+            'nav.projects': 'Projects',
+            'nav.stack': 'Stack',
+            'nav.contact': 'Contact',
+            'hero.badge': 'Software Developer',
+            'hero.title': 'Programmer focused on learning and <span class="text-accent">developing applications</span>, as well as <span class="text-accent">functional</span> and scalable solutions.',
+            'hero.subtitle': 'Specializing in full-stack web development, database management, mobile development, and more...',
+            'hero.ctaPrimary': 'View Projects',
+            'ecosystem.title': 'The Clarity Ecosystem',
+            'ecosystem.subtitle': 'Local-first Android applications built with Flutter and SQLite.',
+            'ecosystem.wallet.desc': 'Local-first personal finance app with accounts, investments, debts, budgets, savings goals, and custom interactive charts.',
+            'ecosystem.habits.desc': 'Minimalist habit tracker featuring streaks, GitHub-style heatmaps, period analytics, rest days, and local reminders.',
+            'badge.v1': 'v1.0 · Released',
+            'badge.released': 'Released',
+            'badge.live': 'Live',
+            'projects.title': 'More Projects',
+            'projects.subtitle': 'Other public repositories and downloadable builds.',
+            'projects.chronicle.desc': 'A minimalist, local-first time tracker for Android that helps you monitor daily tasks and sessions with persistent background timers.',
+            'projects.portfolio.desc': 'Zero-Node static portfolio built with semantic HTML5, modular Tailwind CSS v4 standalone, and bilingual EN/ES support.',
+            'projects.downloadApk': 'Download APK',
+            'projects.repository': 'Repository',
+            'skills.title': 'Technical Stack',
+            'skills.subtitle': 'Technologies and tools I use to design, build, and ship software.',
+            'skills.mobile': 'Mobile',
+            'skills.databases': 'Databases',
+            'skills.tools': 'Dev Tools & Workflow',
+            'contact.title': "Let's Connect",
+            'contact.subtitle': 'Interested in collaborating or learning more about my work? Reach out on LinkedIn or check my GitHub.',
+            'footer.copy': '© 2026 DottySpice · Built with HTML5 & Tailwind CSS v4.'
+         },
+         es: {
+            'nav.ecosystem': 'Ecosistema',
+            'nav.projects': 'Proyectos',
+            'nav.stack': 'Stack',
+            'nav.contact': 'Contacto',
+            'hero.badge': 'Desarrollador de Software',
+            'hero.title': 'Programador enfocado en aprender y <span class="text-accent">desarrollar aplicaciones</span>, así como soluciones <span class="text-accent">funcionales</span> y escalables.',
+            'hero.subtitle': 'Especializado en desarrollo web full-stack, gestión de bases de datos, desarrollo móvil y más...',
+            'hero.ctaPrimary': 'Ver Proyectos',
+            'ecosystem.title': 'El Ecosistema Clarity',
+            'ecosystem.subtitle': 'Aplicaciones Android local-first construidas con Flutter y SQLite.',
+            'ecosystem.wallet.desc': 'App local-first de finanzas personales con cuentas, inversiones, deudas, presupuestos, metas de ahorro y gráficas interactivas.',
+            'ecosystem.habits.desc': 'Tracker minimalista de hábitos con rachas, heatmaps estilo GitHub, analíticas por periodo, días de descanso y recordatorios locales.',
+            'badge.v1': 'v1.0 · Lanzada',
+            'badge.released': 'Lanzada',
+            'badge.live': 'En vivo',
+            'projects.title': 'Más Proyectos',
+            'projects.subtitle': 'Otros repositorios públicos y builds descargables.',
+            'projects.chronicle.desc': 'Tracker de tiempo minimalista y local-first para Android que ayuda a medir tareas diarias con temporizadores persistentes en segundo plano.',
+            'projects.portfolio.desc': 'Portafolio estático sin Node construido con HTML5 semántico, Tailwind CSS v4 standalone modular y soporte bilingüe EN/ES.',
+            'projects.downloadApk': 'Descargar APK',
+            'projects.repository': 'Repositorio',
+            'skills.title': 'Stack Técnico',
+            'skills.subtitle': 'Tecnologías y herramientas que uso para diseñar, construir y lanzar software.',
+            'skills.mobile': 'Móvil',
+            'skills.databases': 'Bases de Datos',
+            'skills.tools': 'Herramientas y Flujo',
+            'contact.title': 'Conectemos',
+            'contact.subtitle': '¿Te interesa colaborar o conocer más de mi trabajo? Escríbeme por LinkedIn o revisa mi GitHub.',
+            'footer.copy': '© 2026 DottySpice · Hecho con HTML5 y Tailwind CSS v4.'
+         }
+      };
+
+      function applyLanguage(lang) {
+         const dict = translations[lang] || translations.en;
+         htmlEl.lang = lang;
+         langToggleBtn.textContent = lang.toUpperCase();
+
+         document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+         });
+
+         document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-html');
+            if (dict[key]) el.innerHTML = dict[key];
+         });
+
+         localStorage.setItem('portfolio-lang', lang);
+      }
+
+      const savedLang = localStorage.getItem('portfolio-lang');
+      const browserLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+      applyLanguage(savedLang || browserLang);
+
+      langToggleBtn.addEventListener('click', () => {
+         const nextLang = htmlEl.lang === 'en' ? 'es' : 'en';
+         applyLanguage(nextLang);
+      });
    </script>
 
 </body>
